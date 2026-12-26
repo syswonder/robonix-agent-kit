@@ -2,7 +2,7 @@
 
 [中文说明](./README.zh.md)
 
-Official **Model Context Protocol (MCP) server**, **Agent Skills**, and **one-command setup CLI** for developing and debugging **Robonix 1.2** on **real physical robots** and **simulators** from your daily AI coding agent:
+**Model Context Protocol (MCP) server**, **Agent Skills**, and **one-command setup CLI** for developing and debugging **Robonix** on **real physical robots** and **simulators** from your daily AI coding agent:
 
 **Codex · Claude Code · Antigravity · Qoder · Trae · Cursor**
 
@@ -40,7 +40,7 @@ Enable build/test/start/ask actions for trusted checkouts: add `--write` (or `RO
 | `robonix_project` | `project.list`, `project.new`, `project.validate`, `project.codegen`, `project.build`, `project.test` (`unittest` + `pytest`), `project.start` (hot-attach to live `ROBONIX_ATLAS`), `project.stop`, `project.status`, `project.logs` | Read/validate open; build/test/start write-gated |
 | `robonix_runtime` | `connect`, `env.probe` (auto-detect `rbnx`, `~/.robonix`, ROS 2, Atlas), `runtime.build`, `runtime.start`, `runtime.stop`, `runtime.status`, `runtime.logs` | Read/probe open; boot/build write-gated |
 | `robonix_client` | `client.system` read-only Atlas health via Robonix Client | Read-only |
-| `robonix_docs` | Offline Robonix 1.2 architecture, contract, SDK, deployment, and debugging knowledge | Read-only |
+| `robonix_docs` | Offline Robonix architecture, contract, SDK, deployment, and debugging knowledge | Read-only |
 | `robonix_contribute` | Guided upstream contribution & PR checklist for `syswonder/robonix` & `robonix-client` | Read-only |
 
 Plus the standard **[`skills/robonix-dev/SKILL.md`](./skills/robonix-dev/SKILL.md)** installed automatically into your agent's skill/rules directory.

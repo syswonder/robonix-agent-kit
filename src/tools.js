@@ -7,7 +7,7 @@ export function toolDefinitions(dispatch) {
     contributeTool,
     {
       name: 'robonix_docs',
-      description: 'Search bundled Robonix 1.2 source-backed knowledge. Query skill, architecture, development, runtime, client, or debug. Use robonix_contribute for source changes and contribution rules.',
+      description: 'Search bundled Robonix source-backed knowledge. Query skill, architecture, development, runtime, client, or debug. Use robonix_contribute for source changes and contribution rules.',
       parameters: {
         type: 'object',
         properties: { query: { type: 'string' } },

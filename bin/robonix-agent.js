@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Universal Robonix 1.2 AI coding agent setup CLI.
+// Universal Robonix AI coding agent setup CLI.
 // Connects robonix-mcp + robonix-dev Skill to Codex, Claude Code, Antigravity, Qoder, Trae, and Cursor.
 // For DeepSeek Harness Desktop visual IDE plugin, use https://github.com/syswonder/dsh-robonix-plugin.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -15,7 +15,7 @@ const skillSrc = join(pkgRoot, 'skills', 'robonix-dev', 'SKILL.md')
 const AGENTS = ['claude', 'codex', 'antigravity', 'qoder', 'trae', 'cursor']
 
 function usage() {
-  console.log(`robonix-agent — Connect Robonix 1.2 (real robot + sim) to your daily AI coding agent
+  console.log(`robonix-agent — Connect Robonix (real robot + sim) to your daily AI coding agent
 
 Usage:
   robonix-agent setup <agent|all> [options]   Configure MCP server + robonix-dev Skill
@@ -181,7 +181,7 @@ function setupAgent(agent, opts) {
   }
   if (agent === 'cursor') {
     mergeJsonMcpFile(join(ws, '.cursor', 'mcp.json'), entry, dry)
-    installRule(join(ws, '.cursor', 'rules', 'robonix.mdc'), '---\ndescription: Robonix 1.2 robot & skill development workflow\nalwaysApply: false\n---', dry)
+    installRule(join(ws, '.cursor', 'rules', 'robonix.mdc'), '---\ndescription: Robonix robot & skill development workflow\nalwaysApply: false\n---', dry)
     return
   }
   console.error(`Unknown agent: ${agent}. Expected one of: ${AGENTS.join(', ')}, all`)

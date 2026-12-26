@@ -4,7 +4,7 @@ import { createMcpServer, resolveMcpConfig } from '../bin/robonix-mcp.js'
 import { buildMcpEntry, buildCodexTomlBlock } from '../bin/robonix-agent.js'
 import { normalize, request } from '../src/transport.js'
 
-test('MCP server exposes Robonix 1.2 robot/project/runtime/docs tools and resources', async () => {
+test('MCP server exposes Robonix robot/project/runtime/docs tools and resources', async () => {
   const server = createMcpServer({
     ROBONIX_MODE: 'local',
     ROBONIX_PROJECT: process.cwd(),

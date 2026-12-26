@@ -2,7 +2,7 @@
 
 [English](./README.md)
 
-面向 **Robonix 1.2** 与开源创新激励计划的官方通用 AI 编程 Agent 工具链：内置零依赖标准 stdio **MCP Server（`robonix-mcp`）**、通用 **Agent Skill（`robonix-dev`）** 与 **一键配置 CLI（`robonix-agent`）**，让你在每天顺手的开发工具里直接对接**真机机器人**和**仿真环境**：
+面向 **Robonix** 的通用 AI 编程 Agent 工具链：内置零依赖标准 stdio **MCP Server（`robonix-mcp`）**、通用 **Agent Skill（`robonix-dev`）** 与 **一键配置 CLI（`robonix-agent`）**，让你在每天顺手的开发工具里直接对接**真机机器人**和**仿真环境**：
 
 **Codex · Claude Code · Antigravity · Qoder · Trae · Cursor**
 

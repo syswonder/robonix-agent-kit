@@ -1,4 +1,4 @@
-# Robonix 1.2 development
+# Robonix development
 Use this workflow across DSH, Codex, Claude Code, Antigravity, Qoder, Trae, or any MCP-compatible coding agent.
 
 ## 1. Environment and live robot discovery

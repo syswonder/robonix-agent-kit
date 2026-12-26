@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Standard stdio MCP (Model Context Protocol) server for Robonix 1.2 development.
+// Standard stdio MCP (Model Context Protocol) server for Robonix development.
 // Works natively with Codex, Claude Code, Antigravity, Qoder, Trae, Cursor, and any MCP host.
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
@@ -51,7 +51,7 @@ export function createMcpServer(env = process.env) {
   const resources = [
     {
       uri: 'robonix://guide/developer',
-      name: 'Robonix 1.2 Developer Guide',
+      name: 'Robonix Developer Guide',
       mimeType: 'text/markdown',
       path: new URL('../knowledge/developer.md', import.meta.url)
     },
@@ -81,7 +81,7 @@ export function createMcpServer(env = process.env) {
             protocolVersion,
             capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
             serverInfo: { name: 'robonix-mcp', version: pkg.version },
-            instructions: 'Robonix 1.2 developer & live-robot MCP server. Start with robonix_runtime (env.probe) or robonix_robot (robot.doctor / robot.inspect) to inspect the host and live Atlas.'
+            instructions: 'Robonix developer & live-robot MCP server. Start with robonix_runtime (env.probe) or robonix_robot (robot.doctor / robot.inspect) to inspect the host and live Atlas.'
           }
         }
       }
