@@ -1,0 +1,53 @@
+{
+  "revision": "ba596ba300000000000000000000000000000000",
+  "topics": [
+    {
+      "title": "系统架构与任务执行",
+      "keywords": "架构 介绍 原理 简介 概览 系统 组件 什么是 任务 流程 规划 architecture overview task rtdl pilot executor liaison keystone sentinel scene soma atlas nexus chronos scribe vitals",
+      "text": "Robonix 是具身智能操作系统。Liaison 接收用户文本或语音任务并通过 Keystone 验证身份；Pilot 将意图编译为 RTDL 程序并交由 Executor 执行，Sentinel 负责安全与状态监控；Scene 维护语义与空间地图；Soma 用 URDF/YAML 描述本体几何与硬件能力；Atlas 管理能力目录，Nexus、Chronos、Scribe、Vitals 分别负责消息、时钟、日志与健康监控。具体部署的组件清单和实时状态请用 rbnx inspect / rbnx caps 现场核对。",
+      "sources": ["README.md#design-of-robonix", "AGENTS.md"]
+    },
+    {
+      "title": "能力、契约与提供者",
+      "keywords": "能力 契约 接口 抽象 区别 原语 服务 分类 capability contract primitive service provider atlas idl toml",
+      "text": "capability 是接口，contract 规定接口的形态与类型。primitive 封装单项感知或执行硬件原语，service 提供可复用软件能力（建图、导航、语音、客户端网关等），skill 封装任务级算法或策略流程。三类提供者启动时向 Atlas 注册。主仓库按 primitives/、services/、skills/、robots/ 组织，契约位于 capabilities/{primitive,service,system}/，共享 IDL 在 capabilities/lib/。",
+      "sources": ["README.md#design-of-robonix", "AGENTS.md"]
+    },
+    {
+      "title": "编写技能包与本地/真机验证",
+      "keywords": "技能 开发技能 编写 写一个 新建 创建 自定义 实现 示例 模板 打包 技能包 skill skills authoring create template package package_manifest.yaml manifest config.spec package-new",
+      "text": "可用 rbnx package-new <name> -t skill（或 primitive/service）快速脚手架创建功能包，或参考 https://github.com/syswonder/template-rbnx。每个功能包包含 package_manifest.yaml、构建/启动脚本、实现代码与 tests/。使用 rbnx validate、rbnx codegen -p <pkg>、rbnx build -p <pkg> 与 pytest/unittest 验证，然后用 ROBONIX_ATLAS=<robot-ip>:50051 rbnx start -p <pkg> 直接热接入真机或仿真的 Atlas，再用 rbnx inspect / rbnx tools 核实注册与 Pilot 可见性。",
+      "sources": ["README.md#quick-development", "tools/rbnx/README.md"]
+    },
+    {
+      "title": "Python Skill 实现与生命周期",
+      "keywords": "技能 编写 实现 注册 生命周期 激活 通道 开发技能 python sdk robonix_api skill skills grpc mcp driver active inactive provider namespace connect_channel",
+      "text": "使用 robonix_api.Skill，按契约设置 id 和 namespace。用 on_init、on_activate、on_deactivate、on_shutdown 绑定生命周期处理函数，用 provides_grpc 或 provides_mcp 绑定对应契约的处理函数。gRPC topic 需在 bootstrap() 或 run() 前注册。通常省略清单里的 Driver，由框架自动选择共享 robonix/lifecycle/driver，检查状态流转 REGISTERED -> INACTIVE -> ACTIVE。消费其他能力使用 connect_channel()（旧 connect_capability() 已弃用）。",
+      "sources": ["pylib/robonix-api/README.md"]
+    },
+    {
+      "title": "源码开发规范与检查",
+      "keywords": "开发 开发规范 规范 贡献 代码 风格 测试 编译 rust cargo python uv convention conventions development contributing test lint make",
+      "text": "在主仓库开发时先读 AGENTS.md 和 .agents/guidelines/。变更 system/* 或 tools/* 的 Rust 成员功能时同步更新对应 README.md。根目录运行 make build、make check（rustfmt + clippy）、cargo test --workspace --all-targets；Python 工作区用 uv sync。部署前用 rbnx doctor 检查 Rust、Python/uv、Docker、JetPack/GPU、镜像源与 LLM 配置。",
+      "sources": ["AGENTS.md", ".agents/guidelines/README.md"]
+    },
+    {
+      "title": "运行时、真机部署与镜像加速",
+      "keywords": "启动 运行 运行时 仿真部署 真机 部署 构建 停止 清单 runtime deploy boot shutdown rbnx build robonix_manifest.yaml deployment.lock pull-images doctor docker jetpack",
+      "text": "以目标机器人的 robots/<robot>/robonix_manifest.yaml 为准。先运行 rbnx doctor 检查本机或 Jetson/Ubuntu 环境，需要预构建容器镜像时用 rbnx pull-images 拉取（支持国内与 GHCR 加速源）。用 rbnx build -f <清单> 构建整套部署或 rbnx build -p <包> 单包构建，rbnx boot -f <清单> 启动，rbnx shutdown -f <清单> 干净停止。清单目录下 rbnx-boot/deployment.lock 在启动前写入，实际就绪状态请用 rbnx inspect / rbnx caps -v 核对。",
+      "sources": ["tools/rbnx/README.md", "services/client_gateway/README.md"]
+    },
+    {
+      "title": "Robonix Client 与 Gateway 连接",
+      "keywords": "客户端 连接 手机 安卓 控制 面板 相机 client robonix-client gateway client_gateway android studio perception control ros 7860 7870",
+      "text": "电脑端安装 robonix-client 后运行 robonix-client --robot-host <ROBOT_IP> 并在浏览器打开 http://127.0.0.1:7860。看不到感知画面或控制数据时，确认部署包含 services/client_gateway、ROS 2 与 Python 环境匹配且 Gateway 能访问 Atlas。Gateway 默认监听 7870 端口并可控制底盘，仅在可信局域网或 Tailscale 中使用。",
+      "sources": ["README.md#use-robonix-client", "services/client_gateway/README.md"]
+    },
+    {
+      "title": "调试注册、工具可见性与 Scribe 日志",
+      "keywords": "调试 排查 故障 诊断 日志 错误 失败 看不到 找不到 不可用 未注册 排错 无法 报错 debug debugging troubleshoot logs caps tools channels contracts scribe mcp inspect describe",
+      "text": "排障五步法：1) rbnx doctor --json 查环境；2) rbnx contracts --server <atlas> 查已加载契约；3) rbnx inspect --server <atlas> / rbnx caps --json 查实时注册与生命周期状态；4) rbnx tools --server <atlas> --json 查 Pilot 实际可见的 MCP 工具，并用 rbnx describe --provider <id> 看能力说明、rbnx channels 查通道；5) rbnx logs --list-tags 与 rbnx logs -t <tag> -l warn 排查 Scribe 结构化日志（默认在 ./rbnx-boot/logs）。",
+      "sources": ["tools/rbnx/README.md"]
+    }
+  ]
+}

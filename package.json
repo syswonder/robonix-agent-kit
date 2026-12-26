@@ -1,0 +1,30 @@
+{
+  "name": "robonix-agent-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Universal Robonix 1.2 MCP server, Agent Skills, and setup CLI for Codex, Claude Code, Antigravity, Qoder, Trae, and Cursor",
+  "license": "MulanPSL-2.0",
+  "repository": "github:syswonder/robonix-agent-kit",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "robonix-mcp": "./bin/robonix-mcp.js",
+    "robonix-agent": "./bin/robonix-agent.js"
+  },
+  "exports": {
+    "./mcp": "./bin/robonix-mcp.js",
+    "./agent": "./bin/robonix-agent.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "remote/*.py",
+    "skills",
+    "knowledge"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js && python3 -B -m unittest discover -s tests"
+  }
+}
