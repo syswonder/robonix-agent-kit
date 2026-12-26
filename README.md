@@ -6,7 +6,7 @@
 
 **Codex · Claude Code · Antigravity · Qoder · Trae · Cursor**
 
-> Looking for the visual IDE panel inside **DeepSeek Harness Desktop (DSH)**? See **[`syswonder/dsh-robonix-plugin`](https://github.com/syswonder/dsh-robonix-plugin)** — both share `~/.config/robonix-dsh/connection.json` seamlessly!
+> Using **DeepSeek Harness (CLI or Desktop)**? See **[`syswonder/dsh-robonix-plugin`](https://github.com/syswonder/dsh-robonix-plugin)** — both share `~/.config/robonix-dsh/connection.json` seamlessly!
 
 ---
 

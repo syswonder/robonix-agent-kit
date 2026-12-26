@@ -6,7 +6,7 @@
 
 **Codex · Claude Code · Antigravity · Qoder · Trae · Cursor**
 
-> 如果你使用 **DeepSeek Harness Desktop (DSH)** 可视化 IDE 面板，请安装官方插件 **[`syswonder/dsh-robonix-plugin`](https://github.com/syswonder/dsh-robonix-plugin)**（两者共享 `~/.config/robonix-dsh/connection.json` 目标配置）。
+> 如果你使用 **DeepSeek Harness（CLI 与桌面端）** 可视化 IDE 面板，请安装官方插件 **[`syswonder/dsh-robonix-plugin`](https://github.com/syswonder/dsh-robonix-plugin)**（两者共享 `~/.config/robonix-dsh/connection.json` 目标配置）。
 
 ---
 
